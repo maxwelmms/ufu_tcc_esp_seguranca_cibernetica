@@ -96,40 +96,35 @@ Caso Ray não esteja disponível, o projeto executa em **modo centralizado (fall
 ### 🔄 Fluxo geral
 
 ```mermaid
-
 flowchart TD
-    A[Dataset CSV<br/>ERENO-2.0-100K.csv] --> B[dataset.load_dataset<br/>ETL: limpeza, one-hot, scaler (StandardScaler)]
-    B --> C{{Particionamento dos dados}}
-    C -->|split| D1[Uniforme (quase i.i.d.)]
-    C -->|Dirichlet(α = --dirichlet-alpha)| D2[Heterogêneo (não-i.i.d.)]
-    D1 --> E[Clientes 0..N-1]
-    D2 --> E
+    A[Dataset CSV<br/>ERENO-2.0-100K.csv] --> B[Pré-processamento<br/>limpeza, one-hot, scaler]
+    B --> C{{Particionamento}} 
+    C -->|Uniforme| D1[Clientes quase i.i.d.]
+    C -->|Dirichlet α| D2[Clientes não-i.i.d.]
 
-    subgraph RND[Round r = 1..R (--rounds)]
-      E --> F{Seleção de clientes<br/>fraction_fit = --fraction-fit}
-      F -->|cada cliente i| G[Client_i<br/>treino local com dataset_i<br/>(poison se i ∈ --poisoned-clients &amp; rate_r&gt;0)]
-      G --> H[Parâmetros locais θ_i, n_i]
-      H --> I[Servidor FedAvg<br/>Agregação ponderada por n_i]
-      I --> J[Modelo global θᵍ(r)]
-      J --> K[Evaluate global (teste limpo)<br/>acc / prec / recall / f1<br/>+ poison_rate_r (--poison-schedule)]
-      G --> L[(Teste local cliente<br/>test_size = --client-test-size)] --> M[client_i.json]
+    subgraph CLEAN [Fluxo CLEAN]
+      D1 --> E1[Seleção de clientes fraction_fit]
+      E1 --> F1[Treino Local sem poison]
+      F1 --> G1[Agregação FedAvg]
+      G1 --> H1[Modelo Global Clean]
+      H1 --> I1[Avaliação global<br/>acc/prec/recall/f1]
+      I1 --> J1[results_clean.json]
     end
 
-    K -->|export| N[results_clean.json / results_poison.json]
-    M -->|auditoria| O[results_clients.json + audit_clients.csv]
-    N -->|comparação| P[compare_export.py / analyze_results.py<br/>Δ (delta), gráficos, CSV]
-    O -->|visualização| Q[plot_clients.py<br/>heatmaps / curvas / barras]
+    subgraph POIS [Fluxo POISONED]
+      D2 --> E2[Seleção de clientes fraction_fit]
+      E2 --> F2[Treino Local<br/>com poison em clientes selecionados]
+      F2 --> G2[Agregação FedAvg]
+      G2 --> H2[Modelo Global Poisoned]
+      H2 --> I2[Avaliação global<br/>acc/prec/recall/f1]
+      I2 --> J2[results_poison.json]
+    end
 
-    %% Fluxos principais
-    style RND fill:#202030,stroke:#fff,stroke-width:1px
-    style A fill:#2b70ff,stroke:#fff,stroke-width:1px,color:#fff
-    style B fill:#4650a0,stroke:#fff,stroke-width:1px,color:#fff
-    style C fill:#4d3d99,stroke:#fff,stroke-width:1px,color:#fff
-    style I fill:#414161,stroke:#fff,stroke-width:1px,color:#fff
-    style J fill:#2b7a78,stroke:#fff,stroke-width:1px,color:#fff
-    style K fill:#3aafa9,stroke:#fff,stroke-width:1px,color:#000
-    style N fill:#def2f1,stroke:#2b7a78,stroke-width:1px,color:#000
-    style P fill:#feffff,stroke:#3aafa9,stroke-width:1px,color:#000
+    J1 --> K[compare_export.py / analyze_results.py<br/>Δ delta, gráficos, CSV]
+    J2 --> K
+    E1 --> L[(Teste local cliente<br/>test_size)] --> M[results_clients.json + audit_clients.csv]
+    E2 --> L
+    M --> N[plot_clients.py<br/>heatmaps / curvas / barras]
 
 ```
 
