@@ -195,12 +195,8 @@ Gráficos comparativos são gerados em `runs/<id>/docs/`.
 | [`src/analyze_results.py`](src/analyze_results.py) | Analisa resultados pós-simulação. Calcula Δ, gera gráficos e `summary.json`.                                     |
 | [`src/compare_export.py`](src/compare_export.py)   | Consolida resultados em um único JSON/CSV com colunas `clean_*`, `poison_*`, `delta_*`.                          |
 | [`src/plot_clients.py`](src/plot_clients.py)       | Visualiza métricas por cliente (heatmap, curvas e barras).                                                       |
-| [`src/poison.py`](src/poison.py)                   | Aplica *label poisoning* em memória ou salva dataset envenenado.                                                 |
-| [`src/poison_cli.py`](src/poison_cli.py)           | CLI para criar datasets envenenados standalone.                                                                  |
 | [`src/dataset.py`](src/dataset.py)                 | Carrega, limpa e padroniza o dataset.                                                                            |
 | [`src/model.py`](src/model.py)                     | Define o modelo base `LogisticRegression`.                                                                       |
-| [`src/server.py`](src/server.py)                   | Servidor Flower (FedAvg minimalista).                                                                            |
-| [`src/client.py`](src/client.py)                   | Cliente Flower standalone (opcional).                                                                            |
 
 ---
 
