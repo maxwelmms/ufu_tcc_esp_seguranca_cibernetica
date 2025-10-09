@@ -96,28 +96,40 @@ Caso Ray não esteja disponível, o projeto executa em **modo centralizado (fall
 ### 🔄 Fluxo geral
 
 ```mermaid
+
 flowchart TD
-    A[Dataset CSV\nERENO-2.0-100K.csv] --> B[dataset.load_dataset\nETL: limpeza, one-hot, scaler]
+    A[Dataset CSV<br/>ERENO-2.0-100K.csv] --> B[dataset.load_dataset<br/>ETL: limpeza, one-hot, scaler (StandardScaler)]
     B --> C{{Particionamento dos dados}}
-    C -- split --> D1[Uniforme (quase i.i.d.)]
-    C -- Dirichlet(alpha) --> D2[Heterogêneo (não-i.i.d.)]
+    C -->|split| D1[Uniforme (quase i.i.d.)]
+    C -->|Dirichlet(α = --dirichlet-alpha)| D2[Heterogêneo (não-i.i.d.)]
     D1 --> E[Clientes 0..N-1]
     D2 --> E
 
-    subgraph Round r = 1..R
-      E --> F{Seleção fraction_fit}
-      F -->|cada cliente i| G[Client_i: treino local\n(label poison se i ∈ poisoned & rate_r>0)]
+    subgraph RND[Round r = 1..R (--rounds)]
+      E --> F{Seleção de clientes<br/>fraction_fit = --fraction-fit}
+      F -->|cada cliente i| G[Client_i<br/>treino local com dataset_i<br/>(poison se i ∈ --poisoned-clients &amp; rate_r&gt;0)]
       G --> H[Parâmetros locais θ_i, n_i]
-      H --> I[Servidor FedAvg\nMédia ponderada por n_i]
+      H --> I[Servidor FedAvg<br/>Agregação ponderada por n_i]
       I --> J[Modelo global θᵍ(r)]
-      J --> K[Evaluate global (teste limpo)\nacc/prec/recall/f1 + poison_rate_r]
-      G --> L[(Teste local cliente\ntest_size>0)] --> M[client_i.json]
+      J --> K[Evaluate global (teste limpo)<br/>acc / prec / recall / f1<br/>+ poison_rate_r (--poison-schedule)]
+      G --> L[(Teste local cliente<br/>test_size = --client-test-size)] --> M[client_i.json]
     end
 
-    K --> N[results_clean.json / results_poison.json]
-    M --> O[results_clients.json + audit_clients.csv]
-    N --> P[analyze_results.py / compare_export.py\nΔ + gráficos + CSV]
-    O --> Q[plot_clients.py\nheatmap/curvas/barras]
+    K -->|export| N[results_clean.json / results_poison.json]
+    M -->|auditoria| O[results_clients.json + audit_clients.csv]
+    N -->|comparação| P[compare_export.py / analyze_results.py<br/>Δ (delta), gráficos, CSV]
+    O -->|visualização| Q[plot_clients.py<br/>heatmaps / curvas / barras]
+
+    %% Fluxos principais
+    style RND fill:#202030,stroke:#fff,stroke-width:1px
+    style A fill:#2b70ff,stroke:#fff,stroke-width:1px,color:#fff
+    style B fill:#4650a0,stroke:#fff,stroke-width:1px,color:#fff
+    style C fill:#4d3d99,stroke:#fff,stroke-width:1px,color:#fff
+    style I fill:#414161,stroke:#fff,stroke-width:1px,color:#fff
+    style J fill:#2b7a78,stroke:#fff,stroke-width:1px,color:#fff
+    style K fill:#3aafa9,stroke:#fff,stroke-width:1px,color:#000
+    style N fill:#def2f1,stroke:#2b7a78,stroke-width:1px,color:#000
+    style P fill:#feffff,stroke:#3aafa9,stroke-width:1px,color:#000
 
 ````
 
