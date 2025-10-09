@@ -214,7 +214,7 @@ Gráficos comparativos são gerados em `runs/<id>/docs/`.
 | **Execução**        | `--force-central`, `--regen-poison`, `--seed`, `--run-id`                 | Modos de execução e reprodutibilidade.            |
 
 ---
-## 🚀 Como Rodar
+
 ## 🚀 Modos de execução e exemplos de uso
 
 ### 🧪 1. Simulação (modo padrão)
