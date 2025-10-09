@@ -206,16 +206,16 @@ Gráficos comparativos são gerados em `runs/<id>/docs/`.
 
 ### 🔧 Principais parâmetros (`analyze.py`)
 
-| Categoria           | Parâmetro                                                                 | Descrição                                         |      |        |                                      |
-| ------------------- | ------------------------------------------------------------------------- | ------------------------------------------------- | ---- | ------ | ------------------------------------ |
-| **Dados**           | `--csv`, `--target-col`, `--test-size`                                    | Caminho do dataset e configuração do teste limpo. |      |        |                                      |
-| **Simulação**       | `--clients`, `--rounds`, `--fraction-fit`                                 | N° de clientes, rounds e fração selecionada.      |      |        |                                      |
-| **Heterogeneidade** | `--data-partition`, `--dirichlet-alpha`                                   | Tipo de particionamento e nível de não-i.i.d.     |      |        |                                      |
-| **Poisoning**       | `--poisoned-clients`, `--poisoned-client-frac`                            | Define quem será envenenado.                      |      |        |                                      |
-|                     | `--poison-schedule {constant / linear / step / list}`                      | Controla a taxa de poison por round. |
-|                     | `--poison-start`, `--poison-end`, `--poison-step-rounds`, `--poison-list` | Configuração do schedule.                         |      |        |                                      |
-| **Auditoria**       | `--client-test-size`                                                      | Ativa métricas locais por cliente.                |      |        |                                      |
-| **Execução**        | `--force-central`, `--regen-poison`, `--seed`, `--run-id`                 | Modo de execução e reprodutibilidade.             |      |        |                                      |
+| Categoria           | Parâmetro                                                                 | Descrição                                         |
+| ------------------- | ------------------------------------------------------------------------- | ------------------------------------------------- |
+| **Dados**           | `--csv`, `--target-col`, `--test-size`                                    | Caminho do dataset e configuração do teste limpo. |
+| **Simulação**       | `--clients`, `--rounds`, `--fraction-fit`                                 | Nº de clientes, rounds e fração selecionada.      |
+| **Heterogeneidade** | `--data-partition`, `--dirichlet-alpha`                                   | Tipo de particionamento e nível de não-i.i.d.     |
+| **Poisoning**       | `--poisoned-clients`, `--poisoned-client-frac`                            | Define quais clientes serão envenenados.          |
+|                     | `--poison-schedule {constant / linear / step / list}`                      | Controla a taxa de poison por round.              |
+|                     | `--poison-start`, `--poison-end`, `--poison-step-rounds`, `--poison-list` | Configuração detalhada do schedule de envenenamento. |
+| **Auditoria**       | `--client-test-size`                                                      | Ativa métricas locais por cliente.                |
+| **Execução**        | `--force-central`, `--regen-poison`, `--seed`, `--run-id`                 | Modos de execução e reprodutibilidade.            |
 
 ---
 ## 🚀 Como Rodar
