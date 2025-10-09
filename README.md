@@ -28,12 +28,12 @@ UFU_TCC_ESP_SEGURANCA_CIBERNETICA
 │
 ├─ runs/                            # Resultados das execuções (métricas e gráficos)
 ├─ src/
-├── analyze.py                      # Script principal: orquestra simulação federada e análise completa
-├── dataset.py                      # Carregamento, limpeza, encoding e padronização (StandardScaler)
-├── model.py                        # Definição do modelo (LogisticRegression padrão do sklearn)
-├── compare_export.py               # (Opcional) Exporta comparação Clean vs Poisoned (JSON/CSV)
-├── analyze_results.py              # (Opcional) Pós-análise e suavização dos resultados (rolling window)
-├── plot_clients.py                 # (Opcional) Visualização individual - Gráficos/auditoria por cliente (heatmap, grupos, barras)
+│   ├─ analyze.py                   # Script principal: orquestra simulação federada e análise completa
+│   ├─ dataset.py                   # Carregamento, limpeza, encoding e padronização (StandardScaler)
+│   ├─ model.py                     # Definição do modelo (LogisticRegression padrão do sklearn)
+│   ├─ compare_export.py            # (Opcional) Exporta comparação Clean vs Poisoned (JSON/CSV)
+│   ├─ analyze_results.py           # (Opcional) Pós-análise e suavização dos resultados (rolling window)
+│   └─ plot_clients.py              # (Opcional) Visualização individual - Gráficos/auditoria por cliente (heatmap, grupos, barras)
 │
 ├─ requirements.txt                 # Dependencias libs/modulos
 └─ README.md                        # Instruções/documentação
