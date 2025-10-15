@@ -14,6 +14,13 @@ Uso:
 import argparse, json, os, sys
 import numpy as np
 import pandas as pd
+# --- Anti-Tkinter (Ray/Windows) ---
+import os
+os.environ.setdefault("MPLBACKEND", "Agg")  # força backend sem GUI
+import matplotlib
+matplotlib.use("Agg")
+# -----------------------------------
+
 import matplotlib.pyplot as plt
 
 def load_clients_json(path):

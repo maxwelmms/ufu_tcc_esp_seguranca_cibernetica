@@ -24,7 +24,6 @@ UFU_TCC_ESP_SEGURANCA_CIBERNETICA
 ├─ client_plots/                    # Plot (gráficos) gerados pelo plot_clients.py
 ├─ data/
 │   ├─ ERENO-2.0-100K.csv           # Dataset original
-│   └─ ERENO-2.0-100K-poisoned.csv  # Dataset envenenado (gerado pelo poison.py)
 │
 ├─ runs/                            # Resultados das execuções (métricas e gráficos)
 ├─ src/

@@ -15,7 +15,14 @@ import argparse
 import json
 import logging
 import datetime
+#import os
+# --- Anti-Tkinter (Ray/Windows) ---
 import os
+os.environ.setdefault("MPLBACKEND", "Agg")  # força backend sem GUI
+import matplotlib
+matplotlib.use("Agg")
+# -----------------------------------
+
 import time
 from typing import Dict, List, Tuple, Optional, Sequence, Set
 

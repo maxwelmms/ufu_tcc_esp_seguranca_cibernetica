@@ -9,7 +9,14 @@ Análise e interpretação dos resultados Clean vs Poisoned (CLI)
 
 import argparse
 import json
+#import os
+# --- Anti-Tkinter (Ray/Windows) ---
 import os
+os.environ.setdefault("MPLBACKEND", "Agg")  # força backend sem GUI
+import matplotlib
+matplotlib.use("Agg")
+# -----------------------------------
+
 import sys
 from typing import List, Dict
 
