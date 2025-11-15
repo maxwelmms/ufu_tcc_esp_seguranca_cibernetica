@@ -96,34 +96,39 @@ Caso Ray não esteja disponível, o projeto executa em **modo centralizado (fall
 
 ```mermaid
 flowchart TD
-    A[Dataset CSV<br/>ERENO-2.0-100K.csv] --> B[Pré-processamento<br/>limpeza, one-hot, scaler]
-    B --> C{{Particionamento}} 
-    C -->|Uniforme| D1[Clientes quase i.i.d.]
-    C -->|Dirichlet α| D2[Clientes não-i.i.d.]
+    A["Dataset CSV<br>ERENO-2.0-100K.csv"] --> B["Pré-processamento<br>limpeza, one-hot, scaler"]
+    B --> C{{"Particionamento entre clientes<br>data-partition + dirichlet-alpha"}}
+    C --> D["Shards por cliente<br>(i.i.d. ou não-i.i.d.)"]
 
-    subgraph CLEAN [Fluxo CLEAN]
-      D1 --> E1[Seleção de clientes fraction_fit]
-      E1 --> F1[Treino Local sem poison]
-      F1 --> G1[Agregação FedAvg]
-      G1 --> H1[Modelo Global Clean]
-      H1 --> I1[Avaliação global<br/>acc/prec/recall/f1]
-      I1 --> J1[results_clean.json]
+    %% ------ CLEAN ------
+    subgraph CLEAN ["Fluxo CLEAN"]
+      D --> E1["Seleção de clientes por round<br>fraction_fit"]
+      E1 --> F1["Split local train/test<br>client-test-size"]
+      F1 --> G1["Treino Local<br>sem label poisoning"]
+      G1 --> H1["Agregação FedAvg"]
+      H1 --> I1["Modelo Global Clean"]
+      I1 --> J1["Avaliação global<br>acc/prec/recall/f1"]
+      J1 --> R1["results_clean.json"]
     end
 
-    subgraph POIS [Fluxo POISONED]
-      D2 --> E2[Seleção de clientes fraction_fit]
-      E2 --> F2[Treino Local<br/>com poison em clientes selecionados]
-      F2 --> G2[Agregação FedAvg]
-      G2 --> H2[Modelo Global Poisoned]
-      H2 --> I2[Avaliação global<br/>acc/prec/recall/f1]
-      I2 --> J2[results_poison.json]
+    %% ------ POISONED ------
+    subgraph POIS ["Fluxo POISONED"]
+      D --> E2["Seleção de clientes por round<br>fraction_fit"]
+      E2 --> F2["Split local train/test<br>client-test-size"]
+      F2 --> G2["Treino Local<br>label poisoning em clientes marcados"]
+      G2 --> H2["Agregação FedAvg"]
+      H2 --> I2["Modelo Global Poisoned"]
+      I2 --> J2["Avaliação global<br>acc/prec/recall/f1"]
+      J2 --> R2["results_poison.json"]
     end
 
-    J1 --> K[compare_export.py / analyze_results.py<br/>Δ delta, gráficos, CSV]
-    J2 --> K
-    E1 --> L[(Teste local cliente<br/>test_size)] --> M[results_clients.json + audit_clients.csv]
-    E2 --> L
-    M --> N[plot_clients.py<br/>heatmaps / curvas / barras]
+    R1 --> K["compare_export.py / analyze_results.py<br>Delta, gráficos, CSV"]
+    R2 --> K
+
+    F1 --> L["Coleta métricas locais<br>results_clients.json + audit_clients.csv"]
+    F2 --> L
+    L --> M["plot_clients.py<br>heatmaps / curvas / barras"]
+
 
 ```
 
