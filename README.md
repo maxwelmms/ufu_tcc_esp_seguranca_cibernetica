@@ -1,4 +1,4 @@
-# Federated Learning - Flower Project
+# UFU - Especialização em Segurança Cibernética - [TCC] Análise de Degradação de Modelos sob Ataques de Envenenamento de Rótulos em Aprendizado Federado
 
 Este é um projeto simples de **Aprendizado Federado (FL)** usando o framework [Flower](https://flower.dev/) (v1.20), integrando análise de **ataques de envenenamento (Label Poisoning)** e **avaliação automática de degradação do modelo** com métricas quantitativas (Accuracy, Precision, Recall, F1-score), desenvolvido como parte do Trabalho de Conclusão de Curso (TCC) para a Especialização em Segurança Cibernética da Universidade Federal de Uberlândia (UFU).  
 O objetivo é treinar um modelo de classificação a partir do dataset `ERENO-2.0-100K.csv` e medir o **impacto da técnica de envenenamento de rótulos (Label Poisoning)** na degradação do desempenho do modelo.
